@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Buddy</title>
+
+    <style>
+        body {
+            background: #151528;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .container {
+            background: #24243d;
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        h1 {
+            color: #a99cff;
+            font-size: 35px;
+        }
+
+        p {
+            color: #ccccdd;
+        }
+
+        input {
+            width: 85%;
+            padding: 13px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #8b78ff;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #705ce5;
+        }
+
+        #timer {
+            font-size: 55px;
+            margin: 25px;
+            color: #a99cff;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Focus Buddy</h1>
+
+        <p>Your personal focus assistant</p>
+
+        <input
+            type="text"
+            id="task"
+            placeholder="What do you want to accomplish today?"
+        >
+
+        <input
+            type="number"
+            id="minutes"
+            placeholder="How many minutes?"
+            min="1"
+        >
+
+        <br>
+
+        <button onclick="startTimer()">Start Focus</button>
+
+        <div id="timer">00:00</div>
+
+        <p id="message">Ready to focus?</p>
+
+        <hr>
+
+        <h2>Session Feedback</h2>
+
+        <input
+            type="text"
+            id="feedback"
+            placeholder="How was your focus session?"
+        >
+
+        <br>
+
+        <button onclick="sendFeedback()">Send Feedback</button>
+
+        <p id="result"></p>
+
+    </div>
+
+    <script>
+
+        let timeLeft = 0;
+        let countdown;
+        let running = false;
+
+        function startTimer() {
+
+            if (running) {
+                return;
+            }
+
+            let task = document.getElementById("task").value;
+            let minutes = Number(document.getElementById("minutes").value);
+
+            if (task === "" || minutes <= 0 || !Number.isInteger(minutes)) {
+                document.getElementById("message").textContent =
+                    "Please enter a task and valid minutes!";
+                return;
+            }
+
+            timeLeft = minutes * 60;
+            running = true;
+
+            document.getElementById("message").textContent =
+                "Focus on: " + task;
+
+            countdown = setInterval(function() {
+
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+
+                document.getElementById("timer").textContent =
+                    String(mins).padStart(2, "0") + ":" +
+                    String(secs).padStart(2, "0");
+
+                timeLeft--;
+
+                if (timeLeft < 0) {
+
+                    clearInterval(countdown);
+                    running = false;
+
+                    document.getElementById("timer").textContent = "00:00";
+
+                    document.getElementById("message").textContent =
+                        "Focus session completed! Great job!";
+
+                }
+
+            }, 1000);
+
+        }
+
+        function sendFeedback() {
+
+            let feedback = document.getElementById("feedback").value;
+
+            if (feedback === "") {
+                document.getElementById("result").textContent =
+                    "Please write your feedback first.";
+                return;
+            }
+
+            document.getElementById("result").textContent =
+                "Thank you for your feedback!";
+
+        }
+
+    </script>
+
+</body>
+</html>
